@@ -123,7 +123,7 @@ ulimit -c unlimited
 # Update the system with one command
 upgrade() {
     pushd $HOME/dotfiles > /dev/null && git pull && popd > /dev/null
-    sudo apt update && sudo apt upgrade && sudo apt autoremove
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
     pipx upgrade-all
     uv self update
     rustup update
